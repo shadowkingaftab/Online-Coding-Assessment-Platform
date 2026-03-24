@@ -1,9 +1,11 @@
+require('dotenv').config({ path: './backend/.env' });
 const { supabase } = require('./backend/db');
 const bcrypt = require('bcrypt');
 
 async function seed() {
   try {
     console.log("Seeding HackArena database via Supabase Client...");
+    console.log("Using URL:", process.env.SUPABASE_URL);
 
     // Create Admin
     const adminPass = await bcrypt.hash('admin123', 10);
